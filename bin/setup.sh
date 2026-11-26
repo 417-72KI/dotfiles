@@ -89,7 +89,7 @@ done
 link_dotfile() {
     local src_file=$1
     local dest_file="$HOME/$(basename "$src_file")"
-    
+
     if [ -e "$dest_file" ] || [ -L "$dest_file" ]; then
         if [[ ! -L "$dest_file" ]]; then
             mv "$dest_file" "$dest_file.bak"
