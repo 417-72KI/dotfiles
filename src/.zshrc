@@ -130,7 +130,7 @@ function danger-pr() {
 
 # Other custom aliases or functions
 alias readme='open $(find . -type d \( -name "Carthage" -o -name "Pods" -o -name "vendor" \) -prune -o -type f -name "README*" -print | peco)'
-alias renovate-config-validator='drun -mg -e RENOVATE_TOKEN=$GITHUB_TOKEN -i renovate/renovate:slim renovate-config-validator'
+alias renovate-config-validator='drun -mg -e RENOVATE_TOKEN=$GITHUB_TOKEN -i renovate/renovate:latest renovate-config-validator'
 
 alias coderc='code ~/.zshrc'
 alias coderc_local='code ~/.zshrc_local'
@@ -278,7 +278,7 @@ function gwo() {
 function gws() {
   local -A opthash
   zparseopts -D -A opthash -- s -new-shell
-  
+
   local NEW_SHELL
   if [ -n "${opthash[(i)-s]}" ] || [ -n "${opthash[(i)--new-shell]}" ]; then
     NEW_SHELL=1
