@@ -38,24 +38,6 @@ else
     eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-# Homebrewで必要なパッケージをインストール
-brew bundle install -g --no-upgrade
-
-# Rubyを最新版に
-RUBY_LATEST_VERSION=$(rbenv install -l | grep -v - | tail -1)
-if [ "$(rbenv versions | grep "$RUBY_LATEST_VERSION")" = '' ]; then
-    rbenv install $RUBY_LATEST_VERSION
-    rbenv global $RUBY_LATEST_VERSION
-    rbenv rehash
-fi
-
-# Node.js最新版インストール
-if ! which node > /dev/null; then
-    mkdir -p ~/.nodebrew/src
-    nodebrew install latest
-    nodebrew use latest
-fi
-
 # ssh公開鍵作成
 if [[ ! -e ~/.ssh/id_rsa ]]; then
     ssh-keygen
@@ -110,6 +92,27 @@ done
 
 # Configure git hooks
 git -C "${REPO_ROOT:a}" config core.hooksPath "git-hooks"
+
+# Homebrewで必要なパッケージをインストール
+brew bundle install -g --no-upgrade
+brew bundle install --file ~/.homebrew/Brewfile_cask --no-upgrade
+brew bundle install --file ~/.homebrew/Brewfile_npm --no-upgrade
+brew bundle install --file ~/.homebrew/Brewfile_go --no-upgrade
+
+# Rubyを最新版に
+RUBY_LATEST_VERSION=$(rbenv install -l | grep -v - | tail -1)
+if [ "$(rbenv versions | grep "$RUBY_LATEST_VERSION")" = '' ]; then
+    rbenv install $RUBY_LATEST_VERSION
+    rbenv global $RUBY_LATEST_VERSION
+    rbenv rehash
+fi
+
+# Node.js最新版インストール
+if ! which node > /dev/null; then
+    mkdir -p ~/.nodebrew/src
+    nodebrew install latest
+    nodebrew use latest
+fi
 
 # Untrack persona for Google Antigravity to prevent accidental commits
 if [[ -z "$(git -C "${REPO_ROOT:a}" ls-files -v | grep '^S src/.gemini/config/plugins/persona/rules/AGENTS.md$')" ]]; then
